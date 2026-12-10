@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-064704-1B6B-AnholcerEtAlConjecture4IndividualMatroidEF1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a finite set of indivisible items and let $n\\ge 1$ be the number of agents. For each $i\\in\\{1,\\ldots,n\\}$, let $M_i$ be a matroid on the same ground set $E$ with chromatic number $\\chi(M_i)\\le n$. Give each agent $i$ a nonnegative additive valuation $v_i$ on subsets of $E$.\n\nA feasible allocation $(X_1,\\ldots,X_n)$ consists of pairwise disjoint, possibly empty bundles with union $E$, where $X_i$ is independent in $M_i$ for every $i$. The conjecture asserts that a feasible EF1 allocation exists in each of the following two settings. The allocations may differ.\n\n- For goods, for every pair $i,j$, either $X_j=\\varnothing$ or there exists $g\\in X_j$ such that $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$.\n- For chores, for every pair $i\\ne j$, either $X_i=\\varnothing$ or there exists $c\\in X_i$ such that $v_i(X_i\\setminus\\{c\\})\\le v_i(X_j)$.",
+          "title": "EF1 under individual matroid constraints (Anholcer–Bartkowiak–Bosek–Grytczuk Conjecture 4)",
+          "value": "The conjecture asks whether a separate coloring bound for each agent’s matroid guarantees a complete allocation that also satisfies EF1."
+        },
+        "zh": {
+          "statement": "设 $E$ 是有限的不可分物品集合，$n\\ge 1$ 是代理人人数。对每个 $i\\in\\{1,\\ldots,n\\}$，设 $M_i$ 是基集同为 $E$ 的拟阵，且其色数满足 $\\chi(M_i)\\le n$。每位代理人 $i$ 对 $E$ 的子集有一个非负可加估值 $v_i$。\n\n可行分配 $(X_1,\\ldots,X_n)$ 由两两不交、允许为空的物品包组成，其并集为 $E$，并且对每个 $i$，$X_i$ 都在 $M_i$ 中独立。猜想断言，下列两种情形各自存在可行的 EF1（去掉至多一件物品后无嫉妒）分配。两种情形的分配可以不同。\n\n- 对于有益物品，对所有 $i,j$，或者 $X_j=\\varnothing$，或者存在 $g\\in X_j$，使得 $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$。\n- 对于任务，对所有 $i\\ne j$，或者 $X_i=\\varnothing$，或者存在 $c\\in X_i$，使得 $v_i(X_i\\setminus\\{c\\})\\le v_i(X_j)$。",
+          "title": "各代理人受各自拟阵约束时的 EF1 分配（Anholcer–Bartkowiak–Bosek–Grytczuk 猜想 4）",
+          "value": "该猜想询问，如果每位代理人的拟阵分别满足色数上界，能否保证存在同时满足 EF1 的全分配。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Maciej Bartkowiak",
+          "Bartłomiej Bosek",
+          "Jarosław Grytczuk"
+        ],
+        "locator": "§5, “Final remarks,” Conjecture 4, printed and PDF p. 21, opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "The four paper authors state Conjecture 4 in arXiv:2606.11494v1. TrureTuring contributors give a formal refutation at the cited fixed commit. The four-item counterexample excludes both goods EF1 and chores EF1, and the public result refutes the conjunction by its goods assertion.",
+        "revision": "d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
+        "sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f"
+      },
+      "state": "preparing",
+      "target_digest": "ccea78bbde10da9280370876b1d603fb69b170fc3fa66d0b7e94be675e0832fa"
+    }
+  }
 }
