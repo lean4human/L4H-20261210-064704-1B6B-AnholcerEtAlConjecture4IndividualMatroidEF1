@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be a finite set of indivisible items and let $n\\ge 1$ be the number of agents. For each $i\\in\\{1,\\ldots,n\\}$, let $M_i$ be a matroid on the same ground set $E$ with chromatic number $\\chi(M_i)\\le n$.",
+      "id": "finite-ground-and-agents",
+      "lean_fragment": "  ∀ m n : ℕ, 0 < n →\n    ∀ M : Fin n → Matroid (Fin m),\n      (∀ i : Fin n, (M i).E = Set.univ) →\n      (∀ i : Fin n, AnholcerMatroidEF1.chromaticNumber (M i) ≤ (n : ℕ∞)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic number $\\chi(M)$ is the least number of independent parts in a partition of the whole ground set, with $\\chi(M)=\\infty$ if no such partition exists.",
+      "id": "chromatic-number",
+      "lean_fragment": "def AnholcerMatroidEF1.IndependentPartition {m q : ℕ} (M : Matroid (Fin m))\n    (X : Fin q → Finset (Fin m)) : Prop :=\n  AnholcerMatroidEF1.IsPartition X ∧ ∀ i : Fin q, M.Indep (X i : Set (Fin m))\n\n/-- The least number of independent parts, with infinity when no finite coloring exists. -/\nnoncomputable def AnholcerMatroidEF1.chromaticNumber {m : ℕ} (M : Matroid (Fin m)) : ℕ∞ :=\n  sInf {c : ℕ∞ | ∃ q : ℕ, c = (q : ℕ∞) ∧\n    ∃ X : Fin q → Finset (Fin m), AnholcerMatroidEF1.IndependentPartition M X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $v_i$ is given by arbitrary weights $w_i(e)\\in\\mathbb{R}_{\\ge 0}$ and satisfies $v_i(S)=\\sum_{e\\in S}w_i(e)$.",
+      "id": "additive-valuations",
+      "lean_fragment": "def AnholcerMatroidEF1.value {m n : ℕ} (w : Fin n → Fin m → NNReal) (i : Fin n)\n    (S : Finset (Fin m)) : NNReal :=\n  ∑ e ∈ S, w i e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A feasible allocation $(X_1,\\ldots,X_n)$ consists of pairwise disjoint, possibly empty bundles with union $E$, where $X_i$ is independent in $M_i$ for every $i$.",
+      "id": "feasible-partition",
+      "lean_fragment": "def AnholcerMatroidEF1.Feasible {m n : ℕ} (M : Fin n → Matroid (Fin m))\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  AnholcerMatroidEF1.IsPartition X ∧ ∀ i : Fin n, (M i).Indep (X i : Set (Fin m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For goods, for every pair $i,j$, either $X_j=\\varnothing$ or there exists $g\\in X_j$ such that $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$.",
+      "id": "goods-ef1",
+      "lean_fragment": "def AnholcerMatroidEF1.GoodsEF1 {m n : ℕ} (w : Fin n → Fin m → NNReal)\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  ∀ i j : Fin n, X j = ∅ ∨\n    ∃ g ∈ X j, AnholcerMatroidEF1.value w i (X j \\ {g}) ≤ AnholcerMatroidEF1.value w i (X i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For chores, for every pair $i\\ne j$, either $X_i=\\varnothing$ or there exists $c\\in X_i$ such that $v_i(X_i\\setminus\\{c\\})\\le v_i(X_j)$.",
+      "id": "chores-ef1",
+      "lean_fragment": "def AnholcerMatroidEF1.ChoresEF1 {m n : ℕ} (w : Fin n → Fin m → NNReal)\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  ∀ i j : Fin n, i ≠ j → X i = ∅ ∨\n    ∃ c ∈ X i, AnholcerMatroidEF1.value w i (X i \\ {c}) ≤ AnholcerMatroidEF1.value w i (X j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that a feasible EF1 allocation exists in each of the following two settings. The allocations may differ.",
+      "id": "separate-existence",
+      "lean_fragment": "        (∃ X : Fin n → Finset (Fin m), AnholcerMatroidEF1.Feasible M X ∧\n          AnholcerMatroidEF1.GoodsEF1 w X) ∧\n        (∃ X : Fin n → Finset (Fin m), AnholcerMatroidEF1.Feasible M X ∧\n          AnholcerMatroidEF1.ChoresEF1 w X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete positive conjecture with independent goods and chores existence obligations. The separately credited TrureTuring declaration supplies a fixed formal refutation of this target.",
+      "credit": "Marcin Anholcer, Maciej Bartkowiak, Bartłomiej Bosek, and Jarosław Grytczuk state Conjecture 4 in arXiv:2606.11494v1, section 5, p. 21. The formal refutation is credited to TrureTuring contributors at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "When agents have different matroids, individual colorability ensures a feasible complete allocation in the setting discussed by the paper. Anholcer and coauthors ask whether that feasibility guarantee extends to ordinary EF1 for goods and for chores.",
+      "statement": "Let $E$ be a finite set of indivisible items and let $n\\ge 1$ be the number of agents. For each $i\\in\\{1,\\ldots,n\\}$, let $M_i$ be a matroid on the same ground set $E$ with chromatic number $\\chi(M_i)\\le n$. Give each agent $i$ a nonnegative additive valuation $v_i$ on subsets of $E$.\n\nA feasible allocation $(X_1,\\ldots,X_n)$ consists of pairwise disjoint, possibly empty bundles with union $E$, where $X_i$ is independent in $M_i$ for every $i$. The conjecture asserts that a feasible EF1 allocation exists in each of the following two settings. The allocations may differ.\n\n- For goods, for every pair $i,j$, either $X_j=\\varnothing$ or there exists $g\\in X_j$ such that $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$.\n- For chores, for every pair $i\\ne j$, either $X_i=\\varnothing$ or there exists $c\\in X_i$ such that $v_i(X_i\\setminus\\{c\\})\\le v_i(X_j)$.",
+      "title": "EF1 under individual matroid constraints (Anholcer–Bartkowiak–Bosek–Grytczuk Conjecture 4)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化完整的正向猜想，分别要求存在有益物品和任务的可行 EF1 分配。固定版本的 TrureTuring 声明提供该命题的形式化否证。",
+      "credit": "Marcin Anholcer、Maciej Bartkowiak、Bartłomiej Bosek 和 Jarosław Grytczuk 在 arXiv:2606.11494v1 第 5 节第 21 页提出猜想 4。形式化否证归功于 TrureTuring 贡献者，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "在各代理人受各自拟阵约束的情形下，论文指出逐个拟阵的色数界可保证存在完整可行分配。猜想进一步询问，能否在有益物品与任务两种情形各自实现普通 EF1。",
+      "statement": "设 $E$ 是有限的不可分物品集合，$n\\ge 1$ 是代理人人数。对每个 $i\\in\\{1,\\ldots,n\\}$，设 $M_i$ 是基集同为 $E$ 的拟阵，且其色数满足 $\\chi(M_i)\\le n$。每位代理人 $i$ 对 $E$ 的子集有一个非负可加估值 $v_i$。\n\n可行分配 $(X_1,\\ldots,X_n)$ 由两两不交、允许为空的物品包组成，其并集为 $E$，并且对每个 $i$，$X_i$ 都在 $M_i$ 中独立。猜想断言，下列两种情形各自存在可行的 EF1（去掉至多一件物品后无嫉妒）分配。两种情形的分配可以不同。\n\n- 对于有益物品，对所有 $i,j$，或者 $X_j=\\varnothing$，或者存在 $g\\in X_j$，使得 $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$。\n- 对于任务，对所有 $i\\ne j$，或者 $X_i=\\varnothing$，或者存在 $c\\in X_i$，使得 $v_i(X_i\\setminus\\{c\\})\\le v_i(X_j)$。",
+      "title": "各代理人受各自拟阵约束时的 EF1 分配（Anholcer–Bartkowiak–Bosek–Grytczuk 猜想 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-064704-1B6B-AnholcerEtAlConjecture4IndividualMatroidEF1",
+  "review_scope": {
+    "boundary_cases": "The ground may be empty and the agent count is positive. Bundles may be empty. The goods disjunction uses the compared bundle, whereas chores uses the own bundle and compares distinct agents.",
+    "correspondence": {
+      "conclusion": "The target conjoins separate existence statements for complete recipient-independent allocations that satisfy goods EF1 and chores EF1 respectively.",
+      "correspondence": "Finite enumerations preserve subsets, membership, disjointness and independence. Singleton weights encode additive valuations, and the two residual-value inequalities reproduce the source comparisons.",
+      "definitions": "Section 2, pp. 4–5 supplies ordered complete partitions, additive nonnegative values, goods EF1 and chromatic number. Section 5, p. 20 supplies chores EF1.",
+      "hypotheses": "The target quantifies over finite items, positive agent counts, each recipient’s matroid on the full shared ground with individual chromatic number at most the agent count, and arbitrary nonnegative additive weights.",
+      "reviewer": "site-review-LgU1EfcPsZHc0laxbRNRbbs4-EVa9LNgFTB15H5Bi-Y",
+      "scope": "The numbered conjecture’s explicit additive domain governs this registration. Problem 3 separately asks about an implication from Conjecture 2.",
+      "source_statement": "Section 5, p. 21, Conjecture 4 asks for an ordinary EF1 complete partition of the shared ground for each of the goods and chores settings under individual matroid color bounds."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines allocation, coloring, valuation and EF1 locally. The separately pinned TrureTuring declaration is proof evidence for the negative direction.",
+    "domains": "Items and agents are enumerated by Fin m and Fin n. Mathlib matroids have the entire item type as ground, and singleton weights lie in NNReal.",
+    "nonvacuity": "Free matroids on the full ground meet the chromatic bound at any positive agent count and admit arbitrary singleton weights. The two fairness predicates impose comparisons on nontrivial feasible allocations.",
+    "preparer": "site-publication-d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
+    "reviewer": "site-review-LgU1EfcPsZHc0laxbRNRbbs4-EVa9LNgFTB15H5Bi-Y",
+    "source_sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f",
+    "target_digest": "ccea78bbde10da9280370876b1d603fb69b170fc3fa66d0b7e94be675e0832fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Maciej Bartkowiak",
+      "Bartłomiej Bosek",
+      "Jarosław Grytczuk"
+    ],
+    "locator": "§5, “Final remarks,” Conjecture 4, printed and PDF p. 21, opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors state Conjecture 4 in arXiv:2606.11494v1. TrureTuring contributors give a formal refutation at the cited fixed commit. The four-item counterexample excludes both goods EF1 and chores EF1, and the public result refutes the conjunction by its goods assertion.",
+    "revision": "d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
+    "sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f"
+  },
+  "source_digest": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f",
+  "sources": {
+    "README.md": {
+      "sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- An ordered allocation covers every item exactly once and may contain empty bundles. -/\ndef AnholcerMatroidEF1.IsPartition {m n : ℕ} (X : Fin n → Finset (Fin m)) : Prop :=\n  (∀ i j : Fin n, i ≠ j → Disjoint (X i) (X j)) ∧\n    (∀ e : Fin m, ∃ i : Fin n, e ∈ X i)\n\n/-- Every part of a coloring is independent in the same matroid. -/\ndef AnholcerMatroidEF1.IndependentPartition {m q : ℕ} (M : Matroid (Fin m))\n    (X : Fin q → Finset (Fin m)) : Prop :=\n  AnholcerMatroidEF1.IsPartition X ∧ ∀ i : Fin q, M.Indep (X i : Set (Fin m))\n\n/-- The least number of independent parts, with infinity when no finite coloring exists. -/\nnoncomputable def AnholcerMatroidEF1.chromaticNumber {m : ℕ} (M : Matroid (Fin m)) : ℕ∞ :=\n  sInf {c : ℕ∞ | ∃ q : ℕ, c = (q : ℕ∞) ∧\n    ∃ X : Fin q → Finset (Fin m), AnholcerMatroidEF1.IndependentPartition M X}\n\n/-- Each agent's actual bundle must be independent in that agent's own matroid. -/\ndef AnholcerMatroidEF1.Feasible {m n : ℕ} (M : Fin n → Matroid (Fin m))\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  AnholcerMatroidEF1.IsPartition X ∧ ∀ i : Fin n, (M i).Indep (X i : Set (Fin m))\n\n/-- Extend nonnegative singleton weights additively to bundles. -/\ndef AnholcerMatroidEF1.value {m n : ℕ} (w : Fin n → Fin m → NNReal) (i : Fin n)\n    (S : Finset (Fin m)) : NNReal :=\n  ∑ e ∈ S, w i e\n\n/-- For goods, the item may be removed from the bundle being compared. -/\ndef AnholcerMatroidEF1.GoodsEF1 {m n : ℕ} (w : Fin n → Fin m → NNReal)\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  ∀ i j : Fin n, X j = ∅ ∨\n    ∃ g ∈ X j, AnholcerMatroidEF1.value w i (X j \\ {g}) ≤ AnholcerMatroidEF1.value w i (X i)\n\n/-- For chores, the item may be removed from the comparing agent's own bundle. -/\ndef AnholcerMatroidEF1.ChoresEF1 {m n : ℕ} (w : Fin n → Fin m → NNReal)\n    (X : Fin n → Finset (Fin m)) : Prop :=\n  ∀ i j : Fin n, i ≠ j → X i = ∅ ∨\n    ∃ c ∈ X i, AnholcerMatroidEF1.value w i (X i \\ {c}) ≤ AnholcerMatroidEF1.value w i (X j)\n\n/-- Conjecture 4 asserts existence separately for goods and for chores. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 0 < n →\n    ∀ M : Fin n → Matroid (Fin m),\n      (∀ i : Fin n, (M i).E = Set.univ) →\n      (∀ i : Fin n, AnholcerMatroidEF1.chromaticNumber (M i) ≤ (n : ℕ∞)) →\n      ∀ w : Fin n → Fin m → NNReal,\n        (∃ X : Fin n → Finset (Fin m), AnholcerMatroidEF1.Feasible M X ∧\n          AnholcerMatroidEF1.GoodsEF1 w X) ∧\n        (∃ X : Fin n → Finset (Fin m), AnholcerMatroidEF1.Feasible M X ∧\n          AnholcerMatroidEF1.ChoresEF1 w X)\n",
+    "state": "preparing",
+    "target_digest": "ccea78bbde10da9280370876b1d603fb69b170fc3fa66d0b7e94be675e0832fa"
+  },
+  "target_id": "proposition"
+}

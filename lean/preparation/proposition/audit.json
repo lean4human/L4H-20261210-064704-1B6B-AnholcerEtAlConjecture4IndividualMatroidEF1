@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The item count may be zero and one agent is allowed. Empty sets remain eligible bundles under the paper partition convention.",
+      "clause": "finite-ground-and-agents",
+      "conclusion": "The quantified hypotheses feed both existence obligations with the same recipient indices and full ground set.",
+      "definitions": "Fin m and Fin n enumerate the finite item and agent sets, and the ground equality identifies each Mathlib matroid ground with all items.",
+      "dependencies": "Mathlib Matroid and Fin implement the exchange structure and finite index sets, and transports along finite enumerations preserve the problem.",
+      "hypotheses": "Each matroid has ground Set.univ and its own chromatic bound. The universal family may contain equal or distinct matroids.",
+      "nonvacuity": "A free matroid on the whole item set fits the ground and color hypotheses for any positive agent count.",
+      "quantifiers": "The target ranges over every finite ground-set size m and positive agent count n, then every family of recipient matroids indexed by Fin n.",
+      "scope_and_credit": "Section 2 on pp. 4–5 and Conjecture 4 on p. 21 supply the finite model, matroid structure and individual constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extended-natural infimum of no available finite color counts is infinity. The empty ground admits the zero-part partition.",
+      "clause": "chromatic-number",
+      "conclusion": "The least color count agrees with the source definition, and the bound admits every instance with an independent partition into at most n parts.",
+      "definitions": "IndependentPartition uses full coverage, pairwise disjointness and M.Indep for every part. The infimum is formed in extended naturals.",
+      "dependencies": "The interpretation uses the order on extended naturals and the paper convention allowing empty parts in an ordered partition.",
+      "hypotheses": "Conjecture 4 requires each chromatic number to be at most n individually, through the universal bound at Target.lean line 47.",
+      "nonvacuity": "For a free matroid, one part containing the whole ground supplies an admissible count, so the color bound has concrete instances.",
+      "quantifiers": "The definition ranges over all finite part counts and all indexed partitions for each single matroid, and the target applies the resulting bound to every recipient.",
+      "scope_and_credit": "The chromatic definition is in section 2, p. 5, and the recipient-wise upper bound is from Conjecture 4, p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero and zero singleton weights are permitted in both allocation settings.",
+      "clause": "additive-valuations",
+      "conclusion": "The value used in all goods and chores comparisons is the fixed evaluating agent’s sum on the particular bundle.",
+      "definitions": "NNReal represents nonnegative real weights, and the indexed finite sum defines the value of every finite subset of the ground.",
+      "dependencies": "The construction uses Mathlib NNReal and a Finset sum. Finite additivity identifies each valuation with its singleton weights.",
+      "hypotheses": "Weights may vary by agent and item, and all nonnegative choices are admitted, including weights equal to zero.",
+      "nonvacuity": "All-zero weights and distinct positive weight rows are both admitted and illustrate the breadth of the valuation quantifier.",
+      "quantifiers": "The target ranges over every matrix of singleton weights, assigning one entry to every agent-item pair, then sums over the chosen bundle.",
+      "scope_and_credit": "Section 2, p. 4 defines nonnegative additive valuations. The numbered Conjecture 4 on p. 21 explicitly selects additivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty bundles are allowed, including all bundles when the ground is empty. One agent receives the entire ground.",
+      "clause": "feasible-partition",
+      "conclusion": "A single feasible witness assigns each item to exactly one agent and satisfies the constraint of each recipient at once.",
+      "definitions": "Feasible combines IsPartition at lines 6–8 with the independence of X i in M i, so it expresses the complete ordered partition.",
+      "dependencies": "The finite item membership and disjointness predicates together express full coverage with unique ownership for every item.",
+      "hypotheses": "Matroids share the full item ground. Bundles are finite subsets of it and may be empty under the source convention.",
+      "nonvacuity": "On a nonempty free-matroid instance, putting all items in the first bundle and leaving the rest empty gives a feasible allocation.",
+      "quantifiers": "All distinct indexed bundles must be disjoint, each ground item belongs to some indexed bundle, and independence holds for each recipient.",
+      "scope_and_credit": "Section 2, p. 4 gives the ordered partition convention, and Conjecture 4, p. 21 assigns the i-th bundle to the i-th matroid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty compared bundle satisfies the condition since its value is zero. A self-comparison follows by nonnegativity.",
+      "clause": "goods-ef1",
+      "conclusion": "The Lean inequality puts the residual compared value on the left, which equals the prose inequality with the own value greater than or equal.",
+      "definitions": "GoodsEF1 deletes a member g of the compared bundle X j and compares both bundles using the same evaluating agent i.",
+      "dependencies": "The additive bundle sum and Finset singleton difference give the same residual value as the paper’s maximum-deletion definition.",
+      "hypotheses": "Finite nonnegative additive valuations ensure that deleting a maximum-valued item minimizes the remaining compared bundle value.",
+      "nonvacuity": "A pair with a nonempty compared bundle must furnish a member and meet a genuine inequality, which permits failure for a sufficiently large residual value.",
+      "quantifiers": "Within one goods allocation the claim checks every ordered pair of agents. Each pair may choose its own deletion witness.",
+      "scope_and_credit": "Section 2, p. 4 specifies ordinary goods EF1 on the actual allocation, with all comparisons made within that allocation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty own bundle satisfies the disjunction directly, and the distinct-agent guard makes the condition vacuous for one agent.",
+      "clause": "chores-ef1",
+      "conclusion": "The residual cost of the evaluating agent’s own bundle is required to be at most that agent’s cost for the other bundle.",
+      "definitions": "ChoresEF1 compares residual cost after deleting a member c of the evaluating agent’s own bundle X i against the cost of X j.",
+      "dependencies": "The same valuation function evaluates both sides, and Finset singleton difference removes precisely the chosen chore.",
+      "hypotheses": "The same arbitrary nonnegative additive weights are interpreted as costs in the chores setting, and the recipient matroid constraints still apply.",
+      "nonvacuity": "For two agents with nonempty own bundles, the condition can fail when every one-item deletion still leaves too much own cost.",
+      "quantifiers": "Within one chores allocation the condition ranges over ordered pairs of distinct agents, with any removal witness chosen separately for that pair.",
+      "scope_and_credit": "Section 5, p. 20 defines chores EF1 and its own-bundle convention. Conjecture 4 includes chores on p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two settings permit different witnesses and also allow the same witness whenever it meets both EF1 predicates.",
+      "clause": "separate-existence",
+      "conclusion": "The target states the positive full conjecture as two existence obligations. The fixed upstream result has the type of its negation.",
+      "definitions": "Each witness must be feasible and satisfy every comparison for the corresponding goods or chores version of EF1.",
+      "dependencies": "The result depends on the separately defined Feasible, GoodsEF1 and ChoresEF1 predicates. Each is referenced within its witness obligation.",
+      "hypotheses": "The positive agent count, shared ground, recipient color bounds and arbitrary valuations apply to both conjuncts.",
+      "nonvacuity": "Both conjuncts keep a genuine feasibility and fairness obligation. The fixed upstream declaration specializes the goods conjunct to eligible data.",
+      "quantifiers": "The data quantifiers precede a conjunction of two existential assertions, and each existence quantifier binds its own full allocation.",
+      "scope_and_credit": "Conjecture 4 on p. 21 covers goods and chores, with the separate formal refutation credited to TrureTuring at the fixed declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bdf12bae3e3ae1ce684cf46be5cfc750339b3362bad854f06e7ce8bb780c531e",
+  "repository": "lean4human/L4H-20261210-064704-1B6B-AnholcerEtAlConjecture4IndividualMatroidEF1",
+  "reviewer_operation": "site-review-LgU1EfcPsZHc0laxbRNRbbs4-EVa9LNgFTB15H5Bi-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete numbered statement in section 5, p. 21, against the frozen README and target, with the notation from section 2, pp. 4–5 and the chores convention in section 5, p. 20. The seven anchored clauses account for the shared finite ground, positive agent count, individual matroid feasibility and chromatic bounds, arbitrary nonnegative additive valuations, and separate complete goods and chores EF1 existence assertions. This comparison uses the explicit additive domain in the numbered statement and the two source EF1 predicates on actual allocations.",
+  "source_digest": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f",
+  "target_id": "proposition"
+}

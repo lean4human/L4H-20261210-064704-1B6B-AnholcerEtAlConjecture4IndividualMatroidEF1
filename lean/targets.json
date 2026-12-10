@@ -24,6 +24,30 @@
           "value": "该猜想询问，如果每位代理人的拟阵分别满足色数上界，能否保证存在同时满足 EF1 的全分配。"
         }
       },
+      "review": {
+        "boundary_cases": "The ground may be empty and the agent count is positive. Bundles may be empty. The goods disjunction uses the compared bundle, whereas chores uses the own bundle and compares distinct agents.",
+        "correspondence": {
+          "conclusion": "The target conjoins separate existence statements for complete recipient-independent allocations that satisfy goods EF1 and chores EF1 respectively.",
+          "correspondence": "Finite enumerations preserve subsets, membership, disjointness and independence. Singleton weights encode additive valuations, and the two residual-value inequalities reproduce the source comparisons.",
+          "definitions": "Section 2, pp. 4–5 supplies ordered complete partitions, additive nonnegative values, goods EF1 and chromatic number. Section 5, p. 20 supplies chores EF1.",
+          "hypotheses": "The target quantifies over finite items, positive agent counts, each recipient’s matroid on the full shared ground with individual chromatic number at most the agent count, and arbitrary nonnegative additive weights.",
+          "reviewer": "site-review-LgU1EfcPsZHc0laxbRNRbbs4-EVa9LNgFTB15H5Bi-Y",
+          "scope": "The numbered conjecture’s explicit additive domain governs this registration. Problem 3 separately asks about an implication from Conjecture 2.",
+          "source_statement": "Section 5, p. 21, Conjecture 4 asks for an ordinary EF1 complete partition of the shared ground for each of the goods and chores settings under individual matroid color bounds."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines allocation, coloring, valuation and EF1 locally. The separately pinned TrureTuring declaration is proof evidence for the negative direction.",
+        "domains": "Items and agents are enumerated by Fin m and Fin n. Mathlib matroids have the entire item type as ground, and singleton weights lie in NNReal.",
+        "evidence": {
+          "audit_sha256": "fbf9826dadea7a8e498bdc7bb03ab435f7005c06ed2977d38d5072de573d6463",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bdf12bae3e3ae1ce684cf46be5cfc750339b3362bad854f06e7ce8bb780c531e"
+        },
+        "nonvacuity": "Free matroids on the full ground meet the chromatic bound at any positive agent count and admit arbitrary singleton weights. The two fairness predicates impose comparisons on nontrivial feasible allocations.",
+        "preparer": "site-publication-d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
+        "reviewer": "site-review-LgU1EfcPsZHc0laxbRNRbbs4-EVa9LNgFTB15H5Bi-Y",
+        "source_sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f",
+        "target_digest": "ccea78bbde10da9280370876b1d603fb69b170fc3fa66d0b7e94be675e0832fa"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "d732e8efc6e79d8bbc14562aa8b82eaa3937e8ea",
         "sha256": "ad3d78acc2c68ad5d9d107b6db3e334d5cdc206460312053b521857e9ef5bc3f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ccea78bbde10da9280370876b1d603fb69b170fc3fa66d0b7e94be675e0832fa"
     }
   }
